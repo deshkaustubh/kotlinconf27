@@ -14,11 +14,11 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "tech.kaustubhdeshpande.kotlinconf27.MainKt"
+        mainClass = "tech.kaustubhdeshpande.ganesh.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "tech.kaustubhdeshpande.kotlinconf27"
+            packageName = "tech.kaustubhdeshpande.ganesh"
             packageVersion = "1.0.0"
         }
     }

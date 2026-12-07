@@ -5,7 +5,7 @@ trial/purchase — **by honest means only** (no fake scarcity, no buried cancel,
 Fill the `TAILOR PER APP` blanks; the rest are strong defaults.
 
 > Code lives in
-> `MobileApp/shared/src/commonMain/kotlin/tech/kaustubhdeshpande/kotlinconf27/presentation/screens/paywall/`
+> `MobileApp/shared/src/commonMain/kotlin/tech/kaustubhdeshpande/ganesh/presentation/screens/paywall/`
 > — `SubscriptionPaywallScreen.kt`, `creditpack/CreditPackPaywallScreen.kt`,
 > `remotepaywall/RemotePaywallScreen.kt`, and `PaywallUiStateMapper`.
 
@@ -14,8 +14,9 @@ Fill the `TAILOR PER APP` blanks; the rest are strong defaults.
 KMPStarterKit ships **subscription** + **credit-pack** + a remote (Adapty/RevenueCat) paywall. Decide
 which the first paywall leads with — don't weight both equally if one is primary.
 
-**`TAILOR PER APP` — primary model + why:** _e.g. "Subscription-first; credit packs offered to users
-who decline the trial."_
+**Primary model + why:** No paywall in the MVP. The complete worship loop is free, so monetization
+must not interrupt onboarding or block daily pooja. Subscription and credit-pack decisions are deferred
+until the MVP demonstrates a feature that genuinely warrants a premium tier.
 
 ## Placement
 
@@ -30,7 +31,7 @@ includes…").
 - **Discount** — annual presented against the monthly anchor, savings made explicit.
 - **Backup** — a smaller fallback offer for users who decline, where appropriate.
 
-**`TAILOR PER APP` — prices & packages:** _monthly $__ / annual $__ (save __%) / lifetime $__ ._
+**TODO(monetization) — prices & packages:** no prices or store products in Phase 1.
 
 ## Trial framing
 
@@ -38,14 +39,14 @@ A real tradeoff: short trials (3-day) create urgency for impulse/utility apps; l
 (~17–32 days) tend to convert higher for considered purchases. State terms honestly: "X days free,
 then $Y/period. Cancel anytime."
 
-**`TAILOR PER APP` — trial length + reasoning:** _…_
+**TODO(monetization) — trial length:** not applicable until premium features and store products exist.
 
 ## Credit packs
 
 Clear per-unit value; **honest** anchoring (highlight the genuine best-value pack, never a fake one);
 correct PPP (purchasing-power) pricing per region via `PaywallUiStateMapper`.
 
-**`TAILOR PER APP` — pack sizes & the recommended pack:** _…_
+**TODO(monetization) — credit packs:** not applicable while `PREMIUM_FEATURES_ENABLED` is false.
 
 ## CTA & trust
 

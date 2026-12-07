@@ -1,4 +1,4 @@
-rootProject.name = "KotlinConf27"
+rootProject.name = "Ganesh"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {

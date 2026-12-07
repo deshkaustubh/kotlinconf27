@@ -10,14 +10,14 @@ plugins {
 }
 
 android {
-    namespace = "tech.kaustubhdeshpande.kotlinconf27"
+    namespace = "tech.kaustubhdeshpande.ganesh"
     compileSdk =
         libs.versions.android.compileSdk
             .get()
             .toInt()
 
     defaultConfig {
-        applicationId = "tech.kaustubhdeshpande.kotlinconf27"
+        applicationId = "tech.kaustubhdeshpande.ganesh"
         minSdk =
             libs.versions.android.minSdk
                 .get()

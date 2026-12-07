@@ -2,9 +2,16 @@
     <string name="bottom_nav_label_home">Home</string>
     <string name="bottom_nav_label_profile">Profile</string>
     <string name="bottom_nav_label_gallery">Gallery</string>
+    <string name="bottom_nav_label_today">Today</string>
+    <string name="bottom_nav_label_pooja">Pooja</string>
+    <string name="bottom_nav_label_aarti">Aartis</string>
 
-    <string name="title_onboarding_page_1">Amazing Title</string>
-    <string name="desc_onboarding_page_1">Amazing Description Text will be here</string>
+    <string name="title_onboarding_page_1">Welcome to your Ganpati practice</string>
+    <string name="desc_onboarding_page_1">Bring a calm, meaningful moment of devotion into each day.</string>
+    <string name="title_onboarding_page_2">A simple daily pooja</string>
+    <string name="desc_onboarding_page_2">Prepare, invoke, offer, chant, and finish with an easy guided flow.</string>
+    <string name="title_onboarding_page_3">Keep aartis close</string>
+    <string name="desc_onboarding_page_3">Find Ganpati mantras and aartis whenever you need a moment of prayer.</string>
 
     <string name="btn_get_started">Get Started</string>
     <string name="btn_restore_purchase">Restore Purchase</string>

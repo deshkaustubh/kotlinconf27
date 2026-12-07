@@ -6,9 +6,9 @@
 # external tooling (Fastlane, ImageMagick) required.
 #
 # To add a new screenshot, drop a `@Preview @StoreScreenshot` composable anywhere
-# under `tech.kaustubhdeshpande.kotlinconf27` and re-run this script. See:
-#   shared/src/commonMain/kotlin/tech/kaustubhdeshpande/kotlinconf27/screenshot/StoreScreenshot.kt
-#   shared/src/commonMain/kotlin/tech/kaustubhdeshpande/kotlinconf27/screenshot/DeviceFrame.kt
+# under `tech.kaustubhdeshpande.ganesh` and re-run this script. See:
+#   shared/src/commonMain/kotlin/tech/kaustubhdeshpande/ganesh/screenshot/StoreScreenshot.kt
+#   shared/src/commonMain/kotlin/tech/kaustubhdeshpande/ganesh/screenshot/DeviceFrame.kt
 #
 # Usage (run from MobileApp/):
 #   ./scripts/generate_store_screenshots.sh

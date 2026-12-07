@@ -6,7 +6,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "tech.kaustubhdeshpande.kotlinconf27.subscription.revenuecat"
+        namespace = "tech.kaustubhdeshpande.ganesh.subscription.revenuecat"
     }
 
     sourceSets {

@@ -1,5 +1,5 @@
 import androidx.compose.ui.window.singleWindowApplication
-import tech.kaustubhdeshpande.kotlinconf27.designsystem.AllComponentsGallery
+import tech.kaustubhdeshpande.ganesh.designsystem.AllComponentsGallery
 
 // Note: First time run can take a while because of downloading Jetbrains JDK
 fun main() {

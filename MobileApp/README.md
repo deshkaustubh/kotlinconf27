@@ -1,163 +1,91 @@
-# KMPStarterKit — Kotlin + Compose Multiplatform Starter Kit (android, ios, web, desktop)
+# Ganesh — A Daily Devotional Companion
 
-Compose Multiplatform mobile application targeting Android, iOS, Web (WASM), and JVM Desktop.
+[![Watch the video](https://img.youtube.com/vi/eEKyC1rA3LM/maxresdefault.jpg)](https://www.youtube.com/watch?v=eEKyC1rA3LM)
 
-## Module Structure
+Ganesh is a devotional companion for anyone who wants to bring Ganpati worship into their day. It brings guided pooja, aartis, mantras, prayers, and stories of the Ashtavinayak temples together in one welcoming app.
 
-```
-├── shared/            # Shared KMP library (commonMain, androidMain, iosMain, webMain, jvmMain)
-├── androidApp/        # Android Application entry point
-├── desktopApp/        # JVM Desktop entry point
-├── webApp/            # Wasm/JS browser entry point
-├── designsystem/      # Reusable UI components library
-├── libs/
-│   └── subscription/  # Subscriptions (API + RevenueCat/Adapty implementations)
-├── build-logic/       # Convention plugins for KMP library modules
-├── iosApp/            # Xcode project wrapper
-├── distribution/      # Release assets (keystore, what's new)
-├── scripts/           # Build/release helper scripts
-└── fastlane/          # iOS release automation
-```
+Created for the **KotlinConf 2027 KMP Student Contest**, Ganesh runs on Android, Desktop, and Web, with an iOS target as well.
 
-## Prerequisites
+## What you can explore
 
-- JDK 17 or higher (required by AGP 9)
-- Android Studio, latest stable release (AGP 9 needs a recent one; Google publishes no per-AGP Studio minimum)
-- Android SDK path configured in `local.properties` (`sdk.dir=/path/to/sdk`)
-- For iOS: Xcode installed
-- Optional: Check your system with [KDoctor](https://github.com/Kotlin/kdoctor)
+- **Home** — Begin with a Ganpati greeting and explore the Ashtavinayak temples through images and stories.
+- **Guided Pooja** — Follow the instructions step by step, move at your own pace, and complete or restart your practice.
+- **Aarti and Mantra Library** — Browse devotional texts, search by title or category, and tap a prayer card to mark or unmark it as a favorite.
+- **A devotional experience** — Warm colors and Ganpati-inspired artwork create a calm space for worship.
 
-## Before Running
+The included content is available without signing in or connecting to an online service. The prayer library currently provides text, not audio playback.
 
-Add `local.properties` file to this directory with:
-```properties
-sdk.dir=/path/to/android/sdk
-GOOGLE_WEB_CLIENT_ID=test
-```
 
-**Firebase config.** The committed [androidApp/google-services.json](androidApp/google-services.json) and
-[iosApp/iosApp/GoogleService-Info.plist](iosApp/iosApp/GoogleService-Info.plist) are placeholder templates —
-the app builds with them, but Firebase features (auth, push, analytics) need real values. Download both
-files for your own Firebase project from the [Firebase console](https://console.firebase.google.com/)
-(Project settings → Your apps) and replace the placeholders. Never commit real Firebase config to a public
-fork — keep secrets in `local.properties` (already gitignored), which CI also uses.
+## Requirements
 
-## Android
+- JDK 17 or newer
+- Android Studio and Android SDK to run Android
+- macOS and Xcode to run iOS
+- A modern browser with WebAssembly support to run Web
 
-To run the application on android device/emulator:
-- Open this directory in Android Studio and run the imported `androidApp` run configuration
+## Getting started
 
-To build the application bundle:
-- Run `./gradlew :androidApp:assembleDebug`
-- Find `.apk` file in `androidApp/build/outputs/apk/debug/androidApp-debug.apk`
+Clone and open the project, then run the target you want.
 
-Useful commands:
-```bash
-# Debug APK
-./gradlew :androidApp:assembleDebug
+### 1) Android
 
-# Unit tests (shared module)
-./gradlew :shared:jvmTest
-./gradlew :shared:testAndroidHostTest
+- Build and install debug APK on a connected device or emulator:
 
-# Android UI tests (device required)
-./gradlew :androidApp:connectedDebugAndroidTest
-
-# SHA1 for Firebase
-./gradlew :androidApp:signingReport
+```powershell
+./gradlew :composeApp:installDebug ; adb shell am start -n tech.kaustubhdeshpande.quoteskmp/tech.kaustubhdeshpande.quoteskmp.MainActivity
 ```
 
-## iOS
+- Alternatively, from Android Studio: Run the `composeApp` configuration (MainActivity).
 
-To run the application on iPhone device/simulator:
-- Open `iosApp/iosApp.xcproject` in Xcode and run standard configuration
-- Or use [Kotlin Multiplatform Mobile plugin](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform-mobile) for Android Studio
+### 2) Desktop (JVM)
 
-```bash
-# iOS simulator unit tests
-./gradlew :shared:iosSimulatorArm64Test
+Run the Desktop app with Compose for Desktop:
+
+```powershell
+./gradlew :composeApp:run
 ```
 
-## JVM Desktop
+You can also build native installers (MSI/Deb/DMG) defined under `compose.desktop`:
 
-Run the full Compose Desktop app:
-```bash
-./gradlew :desktopApp:run
+```powershell
+./gradlew :composeApp:packageDistributionForCurrentOS
 ```
 
-To preview design system components, run `designsystem/src/jvmMain/kotlin/Main.kt` from IDE.
+### 3) Web (JavaScript)
 
-## Web (Wasm/JS)
+Start the browser target (Compose for Web JS):
 
-Dev server (live reload):
-```bash
-./gradlew :webApp:wasmJsBrowserDevelopmentRun
+```powershell
+./gradlew :composeApp:jsBrowserDevelopmentRun
 ```
 
-Production bundle:
-```bash
-./gradlew :webApp:wasmJsBrowserDistribution
-# Output: webApp/build/dist/wasmJs/productionExecutable/
+This will start a dev server and open your default browser. If it doesn’t open automatically, check the terminal URL.
+
+### 4) WebAssembly (Wasm JS, experimental)
+
+Run the experimental Wasm target:
+
+```powershell
+./gradlew :composeApp:wasmJsBrowserDevelopmentRun
 ```
 
-## Screen Generation
+Note: Wasm Compose is evolving; some features may be limited.
 
-Generate boilerplate for a new screen and wire it into navigation + DI in one step (run from `MobileApp/`):
-```bash
-./scripts/generate_screen.sh YourScreenName
-```
-The script creates `*Screen.kt`, `*UiState.kt`, `*ViewModel.kt`, registers the route, inserts the `entry<>` block in `AppNavigation.kt`, and adds `viewModelOf(::YourScreenNameViewModel)` to `root/Di.kt`.
+## Try the Main Experience
 
-## Refactor Package / App ID
+1. Launch the app and continue through the welcome screen to **Home**.
+2. Browse the Ashtavinayak temple images and stories.
+3. Open **Pooja** and work through the guided instructions. Try going back a step, completing the pooja, and starting again.
+4. Open **Aartis**, search for a title or a category such as “Mantra,” and tap a prayer card to toggle its favorite state.
 
-Rename the app's package / `applicationId` / iOS bundle ID + display name across the whole project (run from `MobileApp/`):
-```bash
-./scripts/refactor_package.sh --app-id com.example.newapp --app-name NewApp                    # full refactor
-./scripts/refactor_package.sh --app-id com.example.newapp --app-name NewApp --skip-package-rename   # IDs + name only
-```
-`--app-id` / `--app-name` are required. `--skip-package-rename` (default off) keeps Kotlin packages. Edits files in place (commit/back up first; it prompts unless `-y`). See [Scripts docs](https://kotlinfoundation.org/kmp-contest-starter-kit-documentation/features/scripts) for all options.
+## Built With
 
-## Quality Gates
+- Kotlin Multiplatform
+- Compose Multiplatform
+- Shared app experience for Android, iOS, JVM Desktop, and WebAssembly
 
-PRs are gated by `.github/workflows/pr_checks.yml` (at the repo root, **not** under `MobileApp/`). Run the same checks locally before pushing:
+## Contact
 
-```bash
-# Format / lint (auto-fix locally)
-./gradlew spotlessApply
-./gradlew spotlessCheck
-
-# Unit + Compose UI tests (commonTest + jvmTest + androidHostTest)
-./gradlew :shared:jvmTest :shared:testAndroidHostTest
-```
-
-Optional (local only, not part of PR checks): Roborazzi screenshot comparison. Record baselines with `./gradlew :shared:recordRoborazziAndroidHostTest`, compare later runs with `./gradlew :shared:verifyRoborazziAndroidHostTest`. Goldens are not committed.
-
-`@Preview`s under `tech.kaustubhdeshpande.kotlinconf27.*` are scanned automatically. Use `androidx.compose.ui.tooling.preview.Preview` (multiplatform-aware as of CMP 1.10) — the deprecated `org.jetbrains.compose.ui.tooling.preview.Preview` is **not** discovered.
-
-## Store Screenshot Generation
-
-Render every `@Preview @StoreScreenshot` composable at App Store / Play Store pixel sizes — the screen as it renders, no marketing chrome added (no Fastlane / ImageMagick):
-
-```bash
-./scripts/generate_store_screenshots.sh
-```
-
-Output lands at `distribution/store_screenshots/<locale>/<device>/*.png` — pure screen captures at storefront pixel dimensions, upload-ready. Add a new screenshot by writing a `@Preview @StoreScreenshot @Composable` function next to the screen it previews (typically inside `HomeScreen.kt`, `GalleryScreen.kt`, etc.):
-
-```kotlin
-import androidx.compose.ui.tooling.preview.Preview
-import tech.kaustubhdeshpande.kotlinconf27.designsystem.theme.AppTheme
-import tech.kaustubhdeshpande.kotlinconf27.util.StoreDevice
-import tech.kaustubhdeshpande.kotlinconf27.util.StoreScreenshot
-
-@Preview
-@StoreScreenshot(device = StoreDevice.IPHONE_6_5, locale = "en", tag = "01-home")
-@Composable
-private fun HomeStoreScreenshot_iPhone_en() {
-    AppTheme {
-        HomeScreen(uiState = HomeUiState(creditBalance = 12), onUiEvent = {})
-    }
-}
-```
-
-Storefront previews are excluded from regression screenshot tests and only run when the script (or `-PgenerateStoreScreenshots=true`) is set.
+- **Email:** [contact.deshkaustubh@gmail.com](mailto:contact.deshkaustubh@gmail.com)
+- **LinkedIn:** [Kaustubh Deshpande](https://www.linkedin.com/in/deshkaustubh/)
+- **GitHub:** [Kaustubh Deshpande](https://github.com/deshkaustubh)

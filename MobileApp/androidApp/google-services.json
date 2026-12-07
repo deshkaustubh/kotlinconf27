@@ -1,26 +1,44 @@
 {
   "project_info": {
-    "project_number": "963217316701",
-    "project_id": "PROJECT_ID",
-    "storage_bucket": "STORAGE_BUCKET (PROJECT_ID.appspot.com)"
+    "project_number": "765776229534",
+    "project_id": "kotlinconf27",
+    "storage_bucket": "kotlinconf27.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "MOBILESDK_APP_ID",
+        "mobilesdk_app_id": "1:765776229534:android:90053be4cc98a0bca3378f",
         "android_client_info": {
-          "package_name": "tech.kaustubhdeshpande.kotlinconf27"
+          "package_name": "tech.kaustubhdeshpande.ganesh"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "765776229534-asi0d8lel6e0obnvmnup6mfeni1ehonb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.kaustubhdeshpande.ganesh",
+            "certificate_hash": "cdfd356b20f450fc8c395f84e2e7169b76c85d56"
+          }
+        },
+        {
+          "client_id": "765776229534-6co260ecka2gucorfacjsls01084i2kt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIyrGxupGvfQdTUWtuANBVFlDNlBosffKORk4to"
+          "current_key": "AIzaSyBhkVoQhKQlz3SSBUYw3XPGozGtinkklq4"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "765776229534-6co260ecka2gucorfacjsls01084i2kt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

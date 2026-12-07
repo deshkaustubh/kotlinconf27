@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Kalash -->
+    <path
+        android:pathData="M12,2L13,4H11L12,2Z"
+        android:fillColor="#000000"/>
+
+    <!-- Temple spire -->
+    <path
+        android:pathData="M12,4L15,10H9L12,4Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="1.8"
+        android:strokeLineJoin="round"/>
+
+    <!-- Temple roof -->
+    <path
+        android:pathData="M5,12L12,8L19,12"
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"/>
+
+    <!-- Left pillar -->
+    <path
+        android:pathData="M7,12V20"
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"/>
+
+    <!-- Right pillar -->
+    <path
+        android:pathData="M17,12V20"
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"/>
+
+    <!-- Temple door -->
+    <path
+        android:pathData="M10,20V15C10,13.9 10.9,13 12,13C13.1,13 14,13.9 14,15V20"
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"/>
+
+    <!-- Base -->
+    <path
+        android:pathData="M4,20H20"
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"/>
+
+</vector>

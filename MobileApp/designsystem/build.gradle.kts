@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "tech.kaustubhdeshpande.kotlinconf27.designsystem"
+        namespace = "tech.kaustubhdeshpande.ganesh.designsystem"
     }
 
     sourceSets {
@@ -35,7 +35,7 @@ kotlin {
 compose.resources {
     publicResClass = true
     nameOfResClass = "UiRes"
-    packageOfResClass = "tech.kaustubhdeshpande.kotlinconf27.designsystem.generated.resources"
+    packageOfResClass = "tech.kaustubhdeshpande.ganesh.designsystem.generated.resources"
 }
 
 // Hot reload support

@@ -1,12 +1,12 @@
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.window.ComposeUIViewController
-import tech.kaustubhdeshpande.kotlinconf27.root.App
-import tech.kaustubhdeshpande.kotlinconf27.util.LocalNativeViewFactory
-import tech.kaustubhdeshpande.kotlinconf27.util.NativeViewFactory
-import tech.kaustubhdeshpande.kotlinconf27.util.SwiftLibDependencyFactory
-import tech.kaustubhdeshpande.kotlinconf27.util.swiftLibDependenciesModule
 import org.koin.core.KoinApplication
 import platform.UIKit.UIViewController
+import tech.kaustubhdeshpande.ganesh.root.App
+import tech.kaustubhdeshpande.ganesh.util.LocalNativeViewFactory
+import tech.kaustubhdeshpande.ganesh.util.NativeViewFactory
+import tech.kaustubhdeshpande.ganesh.util.SwiftLibDependencyFactory
+import tech.kaustubhdeshpande.ganesh.util.swiftLibDependenciesModule
 
 fun MainViewController(nativeViewFactory: NativeViewFactory): UIViewController = ComposeUIViewController {
     CompositionLocalProvider(LocalNativeViewFactory provides nativeViewFactory) {
